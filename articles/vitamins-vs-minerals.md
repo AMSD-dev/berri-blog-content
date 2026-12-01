@@ -4,7 +4,7 @@ description: "Vitamins and minerals are both essential micronutrients, but they 
 author:
   name: "Command"
 publishDate: "2026-12-01"
-featuredImage: "images/vitamins-vs-minerals-understanding-the-difference/cover.webp"
+featuredImage: "images/vitamins-vs-minerals/cover.webp"
 featuredImageAlt: "Colorful assortment of fruits, vegetables, nuts, fish and dairy arranged on a wooden table"
 tags: ["vitamins", "minerals", "micronutrients", "nutrition basics", "food sources"]
 category: "Nutrition Fundamentals"
