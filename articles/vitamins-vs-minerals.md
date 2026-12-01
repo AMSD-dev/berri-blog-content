@@ -109,25 +109,25 @@ Pairing iron-rich plant foods with vitamin C, and spacing tea or coffee away fro
 
 No single vitamin or mineral does everything. The more useful question is whether your overall pattern of eating covers the full range, which is the idea behind [nutrient density](/blog/beyond-calories-why-nutrient-density-matters).
 
-## The Bison Army Perspective
+## The Berri Perspective
 
-At Bison Army, we build the habits that support strength: consistent training, simple routines and food that fuels the work. We don't sell nutrition shortcuts. A varied, nutrient-dense diet is a steady daily habit, much like your workouts.
+At Berri, we believe good nutrition comes from what you eat most days, not from one perfect meal. Vitamins and minerals work as a team, and no single food covers them all. That's why Berri focuses on the variety and consistency of what's on your plate instead of counting calories.
 
-Inside the system, consistency is built through:
+Inside Berri, that looks like:
 
-- **15-minute daily missions** designed to fit into real schedules
-- **Workout streaks** that reward showing up day after day
-- **XP and rank progression** to reward consistency
-- **Tours of Duty** to create accountability
-- **Simple routines** to reduce decision fatigue
+- **Plain-words logging**: type meals the way you'd text them, with no weighing or portion math
+- **Vitamin and mineral breakdowns** that show what each day supported and where the gaps are
+- **Days on target** to track how often you reach each nutrient, not just how you did today
+- **Gut health and sodium checks** that look beyond the usual macros
+- **Your own foods**: add anything from a nutrition label so your log reflects what you actually eat
 
-Learn the basics, eat a variety of whole foods and keep showing up.
+Learn the difference, fill your plate with variety and let the patterns guide you. [Try Berri free](/try) to see what your meals are giving you.
 
 ## Conclusion
 
 Vitamins and minerals are two families of essential micronutrients. Vitamins are organic compounds grouped as water-soluble or fat-soluble, and minerals are inorganic elements grouped as macro or trace. Both must come from food, both are needed in the right amounts and both can cause problems at excess. A varied diet is the foundation, and supplements fill specific gaps.
 
-**Ready to build habits that support your training?** [Join Bison Army](/welcome) and start your first 15-minute mission today.
+**Ready to see what your meals are really giving you?** [Try Berri free](/try) and log your first day in just a few words.
 
 ## References
 
