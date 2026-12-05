@@ -128,7 +128,7 @@ Mix up your food groups, give it a few days and let the patterns guide you. [Try
 
 Research consistently links eating from more food groups with a higher likelihood of meeting micronutrient needs, across both U.S. adults and women in low-income settings. The evidence is mainly observational, measurement methods vary, and diversity scores are designed for populations rather than individuals. Variety also does not guarantee a healthy diet: its benefits come from range across nutritious food groups, not from eating more kinds of highly processed foods. Build variety across the week, keep portions adequate, and follow established guidance where food alone falls short.
 
-**Ready to build habits that add up?** [Join Bison Army](/welcome) and start your first 15-minute mission today.
+**Ready to build eating habits that add up?** [Try Berri free](/try) and log your first day in just a few words.
 
 ## References
 
