@@ -110,15 +110,19 @@ Variety does not replace adequate portions. Foote et al. (2004) found that energ
 
 Health Canada notes that eating a variety of healthy foods is the best way to get the nutrients you need, but also advises adults to eat foods containing vitamin D or take a daily supplement, because vitamin D is found in very few foods, and recommends a folic acid multivitamin for anyone who could become pregnant (Health Canada, n.d.-b). This is general education, not medical advice.
 
-## The Bison Army Perspective
+## The Berri Perspective
 
-Range on your plate, like strength in training, is built through small choices repeated over time, not one perfect day.
+At Berri, we believe good nutrition comes from the range of foods you eat across your week, not from one perfect meal or a single "superfood." The research on dietary diversity points the same way: variety across nutritious food groups is linked to better micronutrient intake, but no score can tell you everything about your own diet. That's why Berri focuses on what your meals are giving you over time instead of counting calories.
 
-- 15-minute daily missions designed to fit into real schedules
-- Workout streaks that reward showing up day after day
-- XP and rank progression to reward consistency
-- Tours of Duty to create accountability
-- Simple routines to reduce decision fatigue
+Inside Berri, that looks like:
+
+- **Plain-words logging**: type meals the way you'd text them, with no weighing or portion math
+- **Vitamin and mineral breakdowns** that show what each day supported and where the gaps are
+- **Days on target** to track how often you reach each nutrient, not just how you did today
+- **Gut health and sodium checks** that look beyond the usual macros
+- **Your own foods**: add anything from a nutrition label so your log reflects what you actually eat
+
+Mix up your food groups, give it a few days and let the patterns guide you. [Try Berri free](/try) to see what your meals are giving you.
 
 ## Conclusion
 
