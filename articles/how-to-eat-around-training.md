@@ -4,7 +4,7 @@ description: "Fueling for training works best when you eat for the session ahead
 author:
   name: "Command"
 publishDate: "2026-12-06"
-featuredImage: "images/fuel-for-the-activity-ahead/cover.webp"
+featuredImage: "images/vitamins-vs-minerals/cover.webp"
 featuredImageAlt: "A bowl of oatmeal with banana and berries beside a water bottle and gym bag on a kitchen counter"
 tags:
   - "fueling for training"
