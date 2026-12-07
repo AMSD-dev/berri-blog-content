@@ -139,6 +139,7 @@ Inside Berri, that looks like:
 - **Your own foods**: add anything from a nutrition label so your log reflects what you actually eat
 
 Plan your meals around what's ahead, and let your patterns show you what's working. [Try Berri free](/try) to see what your meals are giving you.
+
 Looking for a good starting point for training? Try [Bison Army free](https://bisonarmy.ca).
 
 ## Conclusion
