@@ -137,6 +137,7 @@ Adults should also seek care if symptoms are severe, keep getting worse, or if t
 These steps come from public health guidance, not from studies that measured recovery speed:
 
 - **Rest.** Rest is listed alongside fluids as a way to improve flu symptoms (Public Health Agency of Canada, n.d.).
+- **Don't try to sweat it out.** Exercise and saunas won't cure a cold, and the extra heat and sweating can add to dehydration. For a simple way to decide when light activity is fine and when to rest, see Bison Army's guide, [Can You Sweat Out a Cold?](https://bisonarmy.ca/blog/can-you-sweat-out-a-cold-exercise-and-saunas-when-sick)
 - **Stay home.** Staying home and avoiding close contact for at least the first 3 days of the flu, when you're most contagious, helps prevent spreading it (Public Health Agency of Canada, n.d.). Children may be contagious for longer (Public Health Agency of Canada, n.d.).
 - **Use fever and pain relief as directed.** Acetaminophen or ibuprofen can ease fever and aches (Public Health Agency of Canada, n.d.). Follow the label or a pharmacist's advice, especially for children.
 - **Ask about antivirals if you're at higher risk.** A health care provider may prescribe antiviral medication for the flu in some cases (Public Health Agency of Canada, n.d.).
