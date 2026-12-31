@@ -6,7 +6,7 @@ on:
     paths:
       - "articles/**"
       - "images/**"
-  workflow_dispatch: {}   # lets you manually re-run from the Actions tab anytime
+  workflow_dispatch: {}   # manual re-run: refreshes every article
 
 permissions:
   contents: write
@@ -17,16 +17,23 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          fetch-depth: 2   # need the previous commit to diff changed files
+          fetch-depth: 0   # full history, so a push with several commits diffs correctly
 
       # Compute what changed FIRST, before the auto-commit step below creates
-      # a new commit — otherwise this would diff the bot's own commit instead
-      # of the real article changes.
+      # a new commit. Slugs are joined with spaces onto ONE line, because a
+      # multi-line value breaks $GITHUB_OUTPUT.
       - name: Determine changed article slugs
         id: changed
+        env:
+          BEFORE: ${{ github.event.before }}
         run: |
-          SLUGS=$(git diff --name-only HEAD~1 HEAD -- articles \
-            | sed -E 's#articles/(.*)\.md#\1#')
+          if [ -n "$BEFORE" ] && git cat-file -e "$BEFORE^{commit}" 2>/dev/null; then
+            FILES=$(git diff --name-only "$BEFORE" HEAD -- articles)
+          else
+            FILES=$(git ls-files articles)
+          fi
+          SLUGS=$(echo "$FILES" | sed -nE 's#^articles/(.*)\.md$#\1#p' | tr '\n' ' ')
+          echo "Changed: $SLUGS"
           echo "slugs=$SLUGS" >> "$GITHUB_OUTPUT"
 
       - uses: actions/setup-node@v4
@@ -42,31 +49,49 @@ jobs:
           commit_message: "chore: regenerate manifest + feeds [skip ci]"
           file_pattern: manifest.json rss.xml blog-sitemap.xml llms-articles.txt
 
-      - name: Purge jsDelivr cache
+      # Purge, then check that jsDelivr really serves the new manifest.
+      # The job goes red if it is still stale, instead of passing silently.
+      - name: Purge jsDelivr cache and verify
+        env:
+          REPO: ${{ github.repository }}
+          SLUGS: ${{ steps.changed.outputs.slugs }}
         run: |
-          REPO="${{ github.repository }}"
-          for FILE in manifest.json rss.xml blog-sitemap.xml llms-articles.txt; do
-            curl -s "https://purge.jsdelivr.net/gh/${REPO}@main/${FILE}" || true
-          done
-          for SLUG in ${{ steps.changed.outputs.slugs }}; do
-            curl -s "https://purge.jsdelivr.net/gh/${REPO}@main/articles/${SLUG}.md" || true
-          done
+          FILES="manifest.json rss.xml blog-sitemap.xml llms-articles.txt"
+          for SLUG in $SLUGS; do FILES="$FILES articles/$SLUG.md"; done
 
-      - name: Pre-warm changed pages
-        # Hits each changed URL once right now, through Amplify's proxy to
-        # the Lambda, so the (jsDelivr-fetching) render happens here in CI —
-        # not on a visitor's first request. No AWS credentials needed for
-        # this: it's just a plain HTTPS GET against the live site.
-        run: |
-          PATHS="/rss.xml /blog-sitemap.xml /llms.txt /blog"
-          for SLUG in ${{ steps.changed.outputs.slugs }}; do
-            PATHS="$PATHS /blog/$SLUG"
-            TAGS=$(node -e "
-              const p=require('./manifest.json').find(x=>x.slug==='$SLUG');
-              if (p) console.log(p.tags.map(t=>'/blog/tag/'+t).join(' '));
-            ")
-            PATHS="$PATHS $TAGS"
+          for ATTEMPT in 1 2 3 4 5; do
+            for FILE in $FILES; do
+              echo "Purging $FILE"
+              curl -sS "https://purge.jsdelivr.net/gh/${REPO}@main/${FILE}" || true
+              echo
+            done
+            sleep 20
+            if curl -fsS "https://cdn.jsdelivr.net/gh/${REPO}@main/manifest.json" -o /tmp/live.json \
+               && cmp -s manifest.json /tmp/live.json; then
+              echo "jsDelivr is serving the new manifest."
+              exit 0
+            fi
+            echo "Attempt $ATTEMPT: jsDelivr is still stale, retrying in 60s"
+            sleep 60
           done
-          for PATH in $PATHS; do
-            curl -s -o /dev/null "https://berriapp.ca${PATH}" || true
+          echo "::error::jsDelivr is still serving an old manifest.json"
+          exit 1
+
+      # NOTE: never name a shell variable PATH. It overwrites the system
+      # search path, and curl then fails with "command not found".
+      - name: Pre-warm changed pages
+        env:
+          SLUGS: ${{ steps.changed.outputs.slugs }}
+        run: |
+          URLS="/rss.xml /blog-sitemap.xml /llms.txt /blog"
+          for SLUG in $SLUGS; do
+            TAGS=$(SLUG="$SLUG" node -e "
+              const p = require('./manifest.json').find(x => x.slug === process.env.SLUG);
+              if (p) console.log(p.tags.map(t => '/blog/tag/' + encodeURIComponent(t)).join(' '));
+            ")
+            URLS="$URLS /blog/$SLUG $TAGS"
+          done
+          for URL_PATH in $URLS; do
+            CODE=$(curl -sS -o /dev/null -w '%{http_code}' "https://berriapp.ca${URL_PATH}" || true)
+            echo "$CODE $URL_PATH"
           done
